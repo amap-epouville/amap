@@ -4,9 +4,103 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AMAP Épouville & Cie</title>
-  <link rel="stylesheet" href="styles.css">
-  <meta name="description" content="Calendrier et infos de l'AMAP Épouville & Cie (2025)">
-    </head>
+  <style>
+    /* Styles de base (remplace ton styles.css) */
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .icons {
+      font-size: 1.5em;
+      text-align: center;
+      margin: 10px 0;
+    }
+    .subtitle {
+      text-align: center;
+      font-style: italic;
+      color: #666;
+    }
+    .infos-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin: 20px 0;
+    }
+    .button {
+      display: inline-block;
+      background-color: #4CAF50;
+      color: white;
+      padding: 10px 15px;
+      text-decoration: none;
+      border-radius: 4px;
+      text-align: center;
+    }
+    .center {
+      text-align: center;
+      margin: 20px 0;
+    }
+    /* Styles spécifiques au calendrier */
+    .calendrier-section {
+      margin: 30px 0;
+      padding: 20px;
+      background-color: #f9f9f9;
+      border-radius: 5px;
+    }
+    .calendrier-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+    }
+    .calendrier-table th,
+    .calendrier-table td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: center;
+    }
+    .calendrier-table th {
+      background-color: #f2f2f2;
+    }
+    .no-distrib {
+      background-color: #ffebee;
+      font-weight: bold;
+      color: #d32f2f;
+    }
+    .no-bread {
+      background-color: #fff3e0;
+      font-style: italic;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 10px;
+      font-size: 0.9em;
+    }
+    .star {
+      color: #d32f2f;
+    }
+    .asterisk {
+      color: #ff9800;
+    }
+    @media (max-width: 600px) {
+      .infos-grid {
+        grid-template-columns: 1fr;
+      }
+      .calendrier-table th,
+      .calendrier-table td {
+        padding: 8px;
+      }
+    }
+  </style>
+</head>
 <body>
   <div class="container">
     <header>
@@ -28,31 +122,91 @@
         <div>
           <strong>👥 Producteurs :</strong>
           <ul>
-            <li>EARL de la renaisssance  (Lait de vache)</li>
+            <li>EARL de la renaisssance (Lait de vache)</li>
             <li>Le temps des saisons (Maraîcher)</li>
             <li>La Fournée générale (Pain)</li>
             <li>Fromagerie de la Garenne (Lait de brebis)</li>
           </ul>
         </div>
       </div>
-      <p class="center">
-        <a href="https://www.reseau-amap-hn.com/amap/amap-epouville-cie" target="_blank" class="button">
-          Notre page sur le réseau AMAP
-        </a>
-      </p>
     </section>
 
-    <section class="calendrier">
-      <h2>📆 Calendrier 2025</h2>
-      <p><em>Du 5 mai au 27 octobre 2025</em></p>
-      <img src="Calendrier.png" alt="Calendrier des distributions 2025" class="calendrier-image">
-      <div class="legende">
-        <div class="legende-item"><span class="vacances"></span> Vacances scolaires</div>
-        <div class="legende-item"><span class="no-distrib"></span> Pas de distribution</div>
-        <div class="legende-item"><span class="no-pain">*</span> Pas de pain</div>
-        <div class="legende-item"><span class="no-brebis">#</span> Pas de lait de brebis</div>
-      </div>
-    </section>
+<section class="calendrier-section">
+  <h2>📅 Calendrier des distributions</h2>
+  <p><em>Saison Hiver 2025-2026 (du 3 novembre 2025 au 27 avril 2026)</em></p>
+
+  <table class="calendrier-table">
+  <tr>
+    <th>Mois</th>
+    <th>Semaine 1</th>
+    <th>Semaine 2</th>
+    <th>Semaine 3</th>
+    <th>Semaine 4</th>
+    <th>Semaine 5</th>
+  </tr>
+  <tr>
+    <td>Novembre 2025</td>
+    <td>3</td>
+    <td>10</td>
+    <td>17</td>
+    <td>24</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Décembre 2025</td>
+    <td>1</td>
+    <td>8</td>
+    <td>15</td>
+    <td class="no-distrib">22<span class="star">***</span></td>
+    <td class="no-distrib">29<span class="star">***</span></td>
+  </tr>
+  <tr>
+    <td>Janvier 2026</td>
+    <td>5</td>
+    <td>12</td>
+    <td>19</td>
+    <td>26</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Février 2026</td>
+    <td>2</td>
+    <td>9</td>
+    <td>16</td>
+    <td>23</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Mars 2026</td>
+    <td>2</td>
+    <td>9</td>
+    <td>16</td>
+    <td>23</td>
+    <td>30</td>
+  </tr>
+  <tr>
+    <td>Avril 2026</td>
+    <td class="no-distrib">6<span class="star">***</span></td>
+    <td>13</td>
+    <td class="no-bread">20<span class="asterisk">*</span></td>
+    <td>27</td>
+    <td></td>
+  </tr>
+</table>
+
+
+  <div class="legend">
+    <div><span class="star">***</span> Pas de distribution</div>
+    <div><span class="asterisk">*</span> Pas de distribution de pain</div>
+  </div>
+</section>
+
+
+    <div class="center">
+      <a href="https://www.reseau-amap-hn.com/amap/amap-epouville-cie" target="_blank" class="button">
+        Notre page sur le réseau AMAP
+      </a>
+    </div>
 
     <footer>
       <p>Un projet autogéré | <a href="LICENSE">Licence MIT</a></p>
