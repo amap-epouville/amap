@@ -3,18 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AMAP Épouville & Cie</title>
+  <meta name="description" content="AMAP Épouville & Cie — calendrier et informations pratiques pour les distributions autogérées à Saint-Martin-du-Bec">
+  <title>AMAP Épouville &amp; Cie</title>
   <style>
     /* Styles de base (remplace ton styles.css) */
+    :root{--accent:#4CAF50}
+    html,body{height:100%}
     body {
       font-family: Arial, sans-serif;
       line-height: 1.6;
       margin: 0;
       padding: 0;
       color: #333;
+      background:#fff
     }
     .container {
-      max-width: 800px;
+      max-width: 900px;
       margin: 0 auto;
       padding: 20px;
     }
@@ -36,7 +40,7 @@
     }
     .button {
       display: inline-block;
-      background-color: #4CAF50;
+      background-color: var(--accent);
       color: white;
       padding: 10px 15px;
       text-decoration: none;
@@ -84,129 +88,139 @@
       margin-top: 10px;
       font-size: 0.9em;
     }
-    .star {
-      color: #d32f2f;
+    .star { color: #d32f2f }
+    .asterisk { color: #ff9800 }
+
+    /* Focus visible and skip link */
+    .skip-link{
+      position:absolute;left:-999px;top:auto;width:1px;height:1px;overflow:hidden
     }
-    .asterisk {
-      color: #ff9800;
-    }
+    .skip-link:focus{position:static;width:auto;height:auto;padding:8px 12px;background:#000;color:#fff;z-index:1000}
+
+    /* Visually hidden (accessible to screen readers) */
+    .visually-hidden{position:absolute!important;height:1px;width:1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap}
+
     @media (max-width: 600px) {
-      .infos-grid {
-        grid-template-columns: 1fr;
-      }
-      .calendrier-table th,
-      .calendrier-table td {
-        padding: 8px;
-      }
+      .infos-grid { grid-template-columns: 1fr }
+      .calendrier-table th, .calendrier-table td { padding: 8px }
     }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
   <div class="container">
     <header>
-      <h1>AMAP Épouville & Cie</h1>
-      <div class="icons">🥕🍞🧀</div>
+      <h1>AMAP Épouville &amp; Cie</h1>
+      <div class="icons" aria-hidden="true">🥕🍞🧀</div>
       <p class="subtitle">Distribution autogérée à Saint-Martin-du-Bec</p>
     </header>
 
-    <section class="infos">
-      <h2>📅 Infos pratiques</h2>
-      <div class="infos-grid">
-        <div>
-          <strong>🕒 Horaires :</strong> Tous les lundis de 18h à 19h<br>
-          <strong>📍 Lieu :</strong>
-          <a href="https://www.openstreetmap.org/#map=19/49.590204/0.208094" target="_blank">
-            Ferme d'Éric, 4 rue du Château, 76133 Saint-Martin-du-Bec
-          </a>
+    <main id="main">
+      <section class="infos" aria-labelledby="infos-title">
+        <h2 id="infos-title"><span aria-hidden="true">📅</span> Infos pratiques</h2>
+        <div class="infos-grid">
+          <div>
+            <p><strong aria-hidden="true">🕒</strong> <strong>Horaires :</strong> Tous les lundis de 18h à 19h</p>
+            <p>
+              <strong aria-hidden="true">📍</strong> <strong>Lieu :</strong>
+              <a href="https://www.openstreetmap.org/#map=19/49.590204/0.208094" target="_blank" rel="noopener noreferrer" aria-label="Voir la ferme d'Éric sur OpenStreetMap (nouvel onglet)">
+                Ferme d'Éric, 4 rue du Château, 76133 Saint-Martin-du-Bec
+              </a>
+            </p>
+          </div>
+          <div>
+            <h3><span aria-hidden="true">👥</span> Producteurs :</h3>
+            <ul>
+              <li>EARL de la renaissance (Lait de vache)</li>
+              <li>Le temps des saisons (Maraîcher)</li>
+              <li>La Fournée générale (Pain)</li>
+              <li>Fromagerie de la Garenne (Lait de brebis)</li>
+            </ul>
+          </div>
         </div>
-        <div>
-          <strong>👥 Producteurs :</strong>
-          <ul>
-            <li>EARL de la renaisssance (Lait de vache)</li>
-            <li>Le temps des saisons (Maraîcher)</li>
-            <li>La Fournée générale (Pain)</li>
-            <li>Fromagerie de la Garenne (Lait de brebis)</li>
-          </ul>
-        </div>
+      </section>
+
+      <section class="calendrier-section" aria-labelledby="cal-title" aria-describedby="cal-legend">
+        <h2 id="cal-title"><span aria-hidden="true">📅</span> Calendrier des distributions</h2>
+        <p><em>Saison Hiver 2025-2026 (du 3 novembre 2025 au 27 avril 2026)</em></p>
+
+        <figure>
+          <table class="calendrier-table" aria-describedby="cal-legend">
+            <caption>Calendrier des distributions — saison hiver 2025–2026</caption>
+            <thead>
+              <tr>
+                <th scope="col">Mois</th>
+                <th scope="col">Semaine 1</th>
+                <th scope="col">Semaine 2</th>
+                <th scope="col">Semaine 3</th>
+                <th scope="col">Semaine 4</th>
+                <th scope="col">Semaine 5</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Novembre 2025</th>
+                <td>3</td>
+                <td>10</td>
+                <td>17</td>
+                <td>24</td>
+                <td></td>
+              </tr>
+              <tr>
+                <th scope="row">Décembre 2025</th>
+                <td>1</td>
+                <td>8</td>
+                <td>15</td>
+                <td class="no-distrib">22<span class="star" aria-hidden="true">***</span></td>
+                <td class="no-distrib">29<span class="star" aria-hidden="true">***</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Janvier 2026</th>
+                <td>5</td>
+                <td>12</td>
+                <td>19</td>
+                <td>26</td>
+                <td></td>
+              </tr>
+              <tr>
+                <th scope="row">Février 2026</th>
+                <td>2</td>
+                <td>9</td>
+                <td>16</td>
+                <td>23</td>
+                <td></td>
+              </tr>
+              <tr>
+                <th scope="row">Mars 2026</th>
+                <td>2</td>
+                <td>9</td>
+                <td>16</td>
+                <td>23</td>
+                <td>30</td>
+              </tr>
+              <tr>
+                <th scope="row">Avril 2026</th>
+                <td class="no-distrib">6<span class="star" aria-hidden="true">***</span></td>
+                <td>13</td>
+                <td class="no-bread">20<span class="asterisk" aria-hidden="true">*</span></td>
+                <td>27</td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+          <figcaption id="cal-legend" class="legend">
+            <div><span class="star" aria-hidden="true">***</span> Pas de distribution</div>
+            <div><span class="asterisk" aria-hidden="true">*</span> Pas de distribution de pain</div>
+          </figcaption>
+        </figure>
+      </section>
+
+      <div class="center">
+        <a href="https://www.reseau-amap-hn.com/amap/amap-epouville-cie" target="_blank" rel="noopener noreferrer" class="button" aria-label="Ouvrir la page AMAP Épouville & Cie sur le réseau AMAP (nouvel onglet)">
+          Notre page sur le réseau AMAP
+        </a>
       </div>
-    </section>
-
-<section class="calendrier-section">
-  <h2>📅 Calendrier des distributions</h2>
-  <p><em>Saison Hiver 2025-2026 (du 3 novembre 2025 au 27 avril 2026)</em></p>
-
-  <table class="calendrier-table">
-  <tr>
-    <th>Mois</th>
-    <th>Semaine 1</th>
-    <th>Semaine 2</th>
-    <th>Semaine 3</th>
-    <th>Semaine 4</th>
-    <th>Semaine 5</th>
-  </tr>
-  <tr>
-    <td>Novembre 2025</td>
-    <td>3</td>
-    <td>10</td>
-    <td>17</td>
-    <td>24</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>Décembre 2025</td>
-    <td>1</td>
-    <td>8</td>
-    <td>15</td>
-    <td class="no-distrib">22<span class="star">***</span></td>
-    <td class="no-distrib">29<span class="star">***</span></td>
-  </tr>
-  <tr>
-    <td>Janvier 2026</td>
-    <td>5</td>
-    <td>12</td>
-    <td>19</td>
-    <td>26</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>Février 2026</td>
-    <td>2</td>
-    <td>9</td>
-    <td>16</td>
-    <td>23</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>Mars 2026</td>
-    <td>2</td>
-    <td>9</td>
-    <td>16</td>
-    <td>23</td>
-    <td>30</td>
-  </tr>
-  <tr>
-    <td>Avril 2026</td>
-    <td class="no-distrib">6<span class="star">***</span></td>
-    <td>13</td>
-    <td class="no-bread">20<span class="asterisk">*</span></td>
-    <td>27</td>
-    <td></td>
-  </tr>
-</table>
-
-
-  <div class="legend">
-    <div><span class="star">***</span> Pas de distribution</div>
-    <div><span class="asterisk">*</span> Pas de distribution de pain</div>
-  </div>
-</section>
-
-
-    <div class="center">
-      <a href="https://www.reseau-amap-hn.com/amap/amap-epouville-cie" target="_blank" class="button">
-        Notre page sur le réseau AMAP
-      </a>
-    </div>
+    </main>
 
     <footer>
       <p>Un projet autogéré | <a href="LICENSE">Licence MIT</a></p>
